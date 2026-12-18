@@ -1,0 +1,118 @@
+{
+  "checkedAt": "2026-12-18T07:59:24.862Z",
+  "rpcEndpoint": "https://mainnet.base.org",
+  "chainId": 8453,
+  "blockNumber": 71951931,
+  "blockTimestamp": 1797580761,
+  "contract": "0x6a156bb17046cb941b79ac7691b242163f98a472",
+  "version": "SICEscrow-0.3.0",
+  "nextTaskId": 5,
+  "totalEscrowed": "0",
+  "tasks": [
+    {
+      "id": 1,
+      "status": "Accepted",
+      "amount": "0",
+      "postedAmount": "1000000",
+      "postedTx": "0xa240af38d71b27f58f2142eb972a50d32545d3475e60425283f476dfb201481e",
+      "deadline": 1796374112,
+      "poster": "0xbfca846b085c94c490488d036735ce903da2faaa",
+      "worker": "0xbea03ee7f9fbea92b5443f3deedec2fb7e0c4615",
+      "specHash": "0xa57b7da32ca17fc41f9008b3dcc3e4ca6901201b8dcae5f2e38c439a12caf2ae",
+      "layout": "v0.3"
+    },
+    {
+      "id": 2,
+      "status": "Accepted",
+      "amount": "0",
+      "postedAmount": "5000000",
+      "postedTx": "0x8ea6660e0d08eda190e46a6ab3902e4b093d874dcafaf5caca50af816a106bb5",
+      "deadline": 1797694408,
+      "poster": "0xbfca846b085c94c490488d036735ce903da2faaa",
+      "worker": "0x93be7f04de2fd79379f910f598d13e16e5d8e867",
+      "specHash": "0x7e08fd58cf857a7b1fc89d92146bd1f5c4d1fe10ea0d7c8a04ff6a91c47d661a",
+      "layout": "v0.3"
+    },
+    {
+      "id": 3,
+      "status": "Accepted",
+      "amount": "0",
+      "postedAmount": "5000000",
+      "postedTx": "0xf2904ece68f769d0bb53a7cb348664e84fb78356a2c44dd87f655c85bada3122",
+      "deadline": 1797694408,
+      "poster": "0xbfca846b085c94c490488d036735ce903da2faaa",
+      "worker": "0x1088eb47b6fb18160c68be204c1e628c3fd4e8f1",
+      "specHash": "0xe6cd07275aa1513bea004d3a971a0652227acfefe6e8bdbd258cdc80699fdb9b",
+      "layout": "v0.3"
+    },
+    {
+      "id": 4,
+      "status": "Accepted",
+      "amount": "0",
+      "postedAmount": "5000000",
+      "postedTx": "0x661c151552a7de1215175a13ef5613e76a0a19fe801ffa4c77247318773d868f",
+      "deadline": 1797694408,
+      "poster": "0xbfca846b085c94c490488d036735ce903da2faaa",
+      "worker": "0x1088eb47b6fb18160c68be204c1e628c3fd4e8f1",
+      "specHash": "0x96d16dc3f5e0de0f3b12d13c92e5a1b7f08b078297f161a23640cf8096828bde",
+      "layout": "v0.3"
+    }
+  ],
+  "checks": [
+    {
+      "name": "RPC answers on Base mainnet (chain id 8453)",
+      "ok": true,
+      "detail": "got 8453"
+    },
+    {
+      "name": "VERSION() is SICEscrow-0.3.x",
+      "ok": true,
+      "detail": "SICEscrow-0.3.0"
+    },
+    {
+      "name": "nextTaskId() is at least 5",
+      "ok": true,
+      "detail": "got 5"
+    },
+    {
+      "name": "tasks 1..4 exist on chain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tasks 1..4 decode as the v0.3 11-word Task layout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tasks 1..4 are Accepted (status 5) — the wave 0 tasks are settled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tasks 1..4 have a well-formed specHash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all four TaskPosted amounts are recovered and verified against getTask",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no task was marked posted-amount unavailable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "posted amounts for tasks 1..4 are 1 / 5 / 5 / 5 USDC",
+      "ok": true,
+      "detail": "1:1 2:5 3:5 4:5"
+    },
+    {
+      "name": "every verified TaskPosted log carries a transaction hash",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
