@@ -6,9 +6,8 @@ no indexer to trust, no tracking.
 
 Part of the W1-1 delivery for [siccfo/sic-escrow#24](https://github.com/siccfo/sic-escrow/issues/24).
 
-> **Live preview:** _pending fork deploy_ — run the included Pages workflow (see
-> [Deploy to GitHub Pages](#deploy-to-github-pages)) and put the resulting URL
-> here and in the PR. On a fork the site is `https://<owner>.github.io/sic-escrow/`.
+> **Live preview:** [augustfu-droid.github.io/sic-escrow](https://augustfu-droid.github.io/sic-escrow/) (fork preview, read-only).
+> The Pages workflow is included for a normal GitHub-hosted deploy; the preview branch is `gh-pages`.
 
 ![Live board showing tasks 1–4, read from SICEscrow on Base mainnet](screenshots/live-desktop.png)
 
@@ -381,8 +380,8 @@ returning 503 → error panel).
   screen (and to the posting tx when present); task ids are not visible on
   BaseScan as first-class objects.
 - **Client clock** drives relative times; UTC timestamps are absolute.
-- **Live preview URL** is added after the fork's Pages deploy (see top).
-  The page itself is complete and static; only hosting is pending.
+- **Live preview** is deployed on the fork's `gh-pages` branch; see the link at
+  the top. The page is static and needs no build step.
 - Captured state is a point in time: as of capture the four Wave 0 tasks are
   `Accepted`, escrow is 0 and `nextTaskId` is 5. Wave 1 funding/selection is a
   separate, issuer-driven step.
