@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Read-only task board for SICEscrow on Base mainnet. Reads tasks straight from 0x6a156bb17046cb941b79ac7691b242163f98a472 — no wallet, no backend, no tracking."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>SIC Task Board · SICEscrow on Base</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1118'/%3E%3Cpath d='M9 12h14v4H9zm0 7h9v4H9z' fill='%2338d996'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#board">Skip to the task board</a>
+
+    <header class="site-header">
+      <div class="wrap header-grid">
+        <div class="masthead">
+          <a class="brand" href="./" aria-label="SIC Task Board home">
+            <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-hidden="true">
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="none" stroke="currentColor" stroke-opacity=".35" />
+              <path d="M11 14h18v5H11z" fill="currentColor" />
+              <path d="M11 22h11v5H11z" fill="currentColor" fill-opacity=".55" />
+            </svg>
+            <div class="brand-text">
+              <span class="eyebrow">Base mainnet · read-only</span>
+              <h1 class="wordmark">SIC Task Board</h1>
+            </div>
+          </a>
+          <p class="lede">
+            What is open, what is in flight, what has been paid — read straight from the SICEscrow
+            contract. No wallet, no backend, no indexer to trust.
+          </p>
+        </div>
+
+        <div class="header-side">
+          <div class="sync-row">
+            <span class="sync-pill" id="syncPill" data-state="loading" role="status" aria-live="polite">
+              <span class="sync-dot" aria-hidden="true"></span>
+              <span id="syncText">Loading contract…</span>
+            </span>
+            <button type="button" class="button" id="refreshButton">Refresh</button>
+          </div>
+          <p class="header-hint">
+            Reads <code>VERSION</code>, <code>nextTaskId</code> and batched <code>getTask</code>.
+            Nothing is signed or sent.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="contract-strip" aria-label="Contract and data source">
+          <div class="strip-item strip-contract">
+            <dt>Contract</dt>
+            <dd>
+              <a id="contractLink" href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472" target="_blank" rel="noopener noreferrer" title="0x6a156bb17046cb941b79ac7691b242163f98a472">0x6a156b…a472</a>
+            </dd>
+          </div>
+          <div class="strip-item">
+            <dt>Version</dt>
+            <dd id="versionValue">…</dd>
+          </div>
+          <div class="strip-item">
+            <dt>Network</dt>
+            <dd>Base mainnet · 8453</dd>
+          </div>
+          <div class="strip-item">
+            <dt>nextTaskId</dt>
+            <dd id="nextTaskId">…</dd>
+          </div>
+          <div class="strip-item">
+            <dt>Total escrowed</dt>
+            <dd id="totalEscrowed">…</dd>
+          </div>
+          <div class="strip-item">
+            <dt>RPC</dt>
+            <dd id="rpcUsed">…</dd>
+          </div>
+          <div class="strip-item">
+            <dt>Last read</dt>
+            <dd id="lastRead">…</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main class="wrap" id="board">
+      <div class="demo-banner" id="demoBanner" hidden>
+        <strong>Sample data — not live.</strong>
+        This view is loaded from a local fixture so you can preview the open, in-progress and
+        completed styles. <a href="./index.html">Return to live data</a>.
+      </div>
+
+      <div class="error-panel" id="errorPanel" role="alert" hidden>
+        <div class="error-icon" aria-hidden="true">!</div>
+        <div class="error-body">
+          <h2 id="errorTitle">Could not read the SICEscrow contract</h2>
+          <p id="errorMessage"></p>
+          <ul class="error-attempts" id="errorAttempts" hidden></ul>
+          <div class="error-actions">
+            <button type="button" class="button button-primary" id="retryButton">Try again</button>
+            <a href="./index.html">Reload live view</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Board summary">
+        <div class="stat">
+          <span class="stat-value" id="statTotal">—</span>
+          <span class="stat-label">tasks on chain</span>
+        </div>
+        <div class="stat stat-open">
+          <span class="stat-value" id="statOpen">—</span>
+          <span class="stat-label">open</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statActive">—</span>
+          <span class="stat-label">in progress</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statClosed">—</span>
+          <span class="stat-label">completed</span>
+        </div>
+        <div class="stat stat-escrow">
+          <span class="stat-value" id="statEscrowed">—</span>
+          <span class="stat-label">USDC in escrow now</span>
+        </div>
+        <p class="stats-note">Live from Base mainnet, no cache. Open tasks are listed first and highlighted.</p>
+      </section>
+
+      <section class="controls" aria-label="Filter tasks">
+        <div class="controls-row">
+          <span class="controls-label" id="filterLabel">Status</span>
+          <div class="filters" id="statusFilters" role="group" aria-labelledby="filterLabel"></div>
+          <span class="visible-count" id="visibleCount" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="task-grid" id="taskList" aria-live="polite" aria-busy="true" aria-label="Tasks"></section>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-title" id="emptyText">No tasks to show.</p>
+        <button type="button" class="button" id="showAllButton" hidden>Show all tasks</button>
+      </div>
+
+      <p class="enrichment-note" id="enrichmentNote" role="status" aria-live="polite"></p>
+
+      <footer class="footnote">
+        <div class="footnote-grid">
+          <div>
+            <h2>How amounts are shown</h2>
+            <p>
+              <code>getTask().amount</code> is the USDC still held in escrow. SICEscrow zeroes it
+              when a task settles, so completed cards show the original posted amount recovered
+              from the task's <code>TaskPosted</code> event — but only after it matches the task's
+              id, poster, deadline, specHash and fee snapshot from live <code>getTask</code>.
+              If no log can be verified, the card says <em>posted amount unknown</em> instead of
+              guessing.
+            </p>
+          </div>
+          <div>
+            <h2>Read-only by design</h2>
+            <p>
+              No wallet connection, no signatures, no keys, no backend, no cookies, no analytics,
+              no third-party scripts and no API keys. Only public Base JSON-RPC endpoints are
+              contacted. Data is fetched once per page load or when you press Refresh — there is
+              no polling.
+            </p>
+          </div>
+          <div>
+            <h2>Use another RPC</h2>
+            <p>
+              Public endpoints are tried with fallback and retry. Override them with
+              <code>?rpc=https://your-base-rpc.example</code> (comma-separate several) or edit
+              <code>config.js</code>. <a href="./README.md">Run &amp; deploy notes</a> live next to
+              this page.
+            </p>
+          </div>
+        </div>
+        <p class="colophon">
+          SICEscrow v0.3 on Base · task board is MIT licensed · contract source is the source of
+          truth. If this page and the chain disagree, trust the chain.
+        </p>
+      </footer>
+    </main>
+
+    <noscript>
+      <div class="wrap">
+        <p class="noscript">
+          This board needs JavaScript to call the public Base RPC. You can also inspect the
+          contract directly at
+          <a href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472">BaseScan</a>.
+        </p>
+      </div>
+    </noscript>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

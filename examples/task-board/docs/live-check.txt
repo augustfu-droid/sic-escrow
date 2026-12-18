@@ -1,0 +1,38 @@
+SIC task board — live check
+============================================================
+contract      0x6a156bb17046cb941b79ac7691b242163f98a472
+RPC           https://mainnet.base.org
+chain         8453 (Base mainnet)
+block         71,951,910
+block time    2026-12-18 07:59:17 UTC (just now)
+VERSION()     SICEscrow-0.3.0
+nextTaskId()  5
+totalEscrowed 0 USDC
+
+id  status      escrow   posted      deadline (UTC)             poster/worker
+--  ----------  -------  ----------  -------------------------  ----------------------------------------
+1   Accepted    0 USDC   1 USDC      2026-12-04 08:48:32 UTC    0xbfca846b… / 0xbea03ee7…
+2   Accepted    0 USDC   5 USDC      2026-12-19 15:33:28 UTC    0xbfca846b… / 0x93be7f04…
+3   Accepted    0 USDC   5 USDC      2026-12-19 15:33:28 UTC    0xbfca846b… / 0x1088eb47…
+4   Accepted    0 USDC   5 USDC      2026-12-19 15:33:28 UTC    0xbfca846b… / 0x1088eb47…
+
+TaskPosted verification: 4 verified, 0 unavailable
+  task #1: posted 1 USDC · tx 0xa240af38d71b27f58f2142eb972a50d32545d3475e60425283f476dfb201481e
+  task #2: posted 5 USDC · tx 0x8ea6660e0d08eda190e46a6ab3902e4b093d874dcafaf5caca50af816a106bb5
+  task #3: posted 5 USDC · tx 0xf2904ece68f769d0bb53a7cb348664e84fb78356a2c44dd87f655c85bada3122
+  task #4: posted 5 USDC · tx 0x661c151552a7de1215175a13ef5613e76a0a19fe801ffa4c77247318773d868f
+
+Checks
+  [PASS] RPC answers on Base mainnet (chain id 8453) — got 8453
+  [PASS] VERSION() is SICEscrow-0.3.x — SICEscrow-0.3.0
+  [PASS] nextTaskId() is at least 5 — got 5
+  [PASS] tasks 1..4 exist on chain
+  [PASS] tasks 1..4 decode as the v0.3 11-word Task layout
+  [PASS] tasks 1..4 are Accepted (status 5) — the wave 0 tasks are settled
+  [PASS] tasks 1..4 have a well-formed specHash
+  [PASS] all four TaskPosted amounts are recovered and verified against getTask
+  [PASS] no task was marked posted-amount unavailable
+  [PASS] posted amounts for tasks 1..4 are 1 / 5 / 5 / 5 USDC — 1:1 2:5 3:5 4:5
+  [PASS] every verified TaskPosted log carries a transaction hash
+
+11 passed, 0 failed

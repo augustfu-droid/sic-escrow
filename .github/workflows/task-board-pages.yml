@@ -1,0 +1,47 @@
+name: Deploy task board to GitHub Pages
+
+# Publishes examples/task-board/ as the repository's GitHub Pages site.
+# One-time setup: Settings -> Pages -> Build and deployment -> Source:
+# "GitHub Actions". Then run this workflow from the Actions tab (or push to
+# main touching the task board). The site is served at
+#   https://<owner>.github.io/sic-escrow/
+# No build step: the artifact is the static folder itself.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/task-board/**'
+      - '.github/workflows/task-board-pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: task-board-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static task board
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: examples/task-board
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
