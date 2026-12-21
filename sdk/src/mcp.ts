@@ -506,7 +506,7 @@ export function createSicMcpServer(): McpServer {
     "sic_read_task",
     {
       description:
-        "Read one task. Amounts are base units. status is the on-chain lifecycle name. deadline, postedAt, and submittedAt are unix seconds (0 if unset).",
+        "Read one task. Amounts are base units. statusName is the lifecycle name as a string (for example Assigned, Submitted, Accepted); status is the same state as the numeric enum, so prefer statusName in comparisons. deadline, postedAt, and submittedAt are unix seconds (0 if unset).",
       inputSchema: taskIdField,
     },
     async ({ taskId }) =>
@@ -560,7 +560,8 @@ export function createSicMcpServer(): McpServer {
   server.registerTool(
     "sic_list_tasks",
     {
-      description: "List every task id from 1 to nextTaskId-1. Amounts are base units. Suitable for the capped launch (at most 1,000 USDC locked).",
+      description:
+        "List every task id from 1 to nextTaskId-1. Amounts are base units. Suitable for the capped launch (at most 1,000 USDC locked). Each row carries taskId and statusName, matching sic_read_task; id and status are kept as aliases.",
       inputSchema: {},
     },
     async () =>
@@ -570,7 +571,14 @@ export function createSicMcpServer(): McpServer {
         const decimals = await reader.decimals();
         return ok(
           tasks.map((task) => ({
+            // `id` alone forced every caller to special-case this one tool: the
+            // rest of the surface speaks taskId. Both keys are emitted so an
+            // existing reader keeps working while new code can use taskId.
+            taskId: task.id.toString(),
             id: task.id.toString(),
+            // Here `status` is the name, while sic_read_task returns the numeric
+            // enum under the same key. taskId/statusName are the consistent pair.
+            statusName: task.statusName,
             status: task.statusName,
             amount: task.amount.toString(),
             amountUsdc: formatUnitsExact(task.amount, decimals),

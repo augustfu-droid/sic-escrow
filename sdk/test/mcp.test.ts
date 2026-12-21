@@ -249,6 +249,17 @@ test("post, claim, submit, and accept on local Anvil", async () => {
   assert.equal(task.amount, "0");
   assert.equal(task.amountUsdc, "0.000000");
 
+  // list_tasks used to name the id `id` while the rest of the surface speaks
+  // taskId, and its `status` was the name where read_task's `status` is the
+  // numeric enum. Pin the stable pair so a caller can use one vocabulary.
+  const rows = textOf(await accepter.callTool({ name: "sic_list_tasks", arguments: {} }))
+    .body as Array<{ taskId: string; id: string; status: string; statusName: string }>;
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].taskId, "1");
+  assert.equal(rows[0].id, "1");
+  assert.equal(rows[0].statusName, "Accepted");
+  assert.equal(rows[0].status, "Accepted");
+
   const publicClient = createPublicClient({ transport: http(RPC_URL) });
   const workerBalance = await publicClient.readContract({
     address: usdc,
